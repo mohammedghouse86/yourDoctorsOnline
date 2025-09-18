@@ -1,0 +1,4624 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Your Doctor Online",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://yourdoctorsonline-staging.firebaseio.com"
+    },
+    {
+      "url": "https://identitytoolkit.googleapis.com"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "noauthAuth": {
+        "type": "http",
+        "scheme": "noauth"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "delegation"
+    },
+    {
+      "name": "delegation > userMedicalNotes"
+    },
+    {
+      "name": "delegation > lab"
+    },
+    {
+      "name": "delegation > lab > labform"
+    },
+    {
+      "name": "delegation > lab > labresult"
+    },
+    {
+      "name": "delegation > lab > userimage_result_labform"
+    },
+    {
+      "name": "delegation > lab > labtracking"
+    },
+    {
+      "name": "delegation > delegatechats"
+    },
+    {
+      "name": "delegation > prescriptionTracking"
+    },
+    {
+      "name": "yourdoctors.online"
+    },
+    {
+      "name": "yourdoctors.online > doctor"
+    },
+    {
+      "name": "yourdoctors.online > user"
+    },
+    {
+      "name": "yourdoctors.online > tag"
+    },
+    {
+      "name": "yourdoctors.online > archive conversation"
+    },
+    {
+      "name": "yourdoctors.online > conversation"
+    },
+    {
+      "name": "yourdoctors.online > cannedResponse"
+    },
+    {
+      "name": "yourdoctors.online > logs_patients"
+    },
+    {
+      "name": "yourdoctors.online > lab_tracking"
+    },
+    {
+      "name": "yourdoctors.online > userpermissionsCountry"
+    }
+  ],
+  "paths": {
+    "/tempUserNode/userMedicalNote/{userMedicalNoteId}/notes/.json": {
+      "get": {
+        "tags": [
+          "delegation > userMedicalNotes"
+        ],
+        "summary": "userMedicalNotesGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userMedicalNoteId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_CokYt_9gD34viquJP"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "delegation > userMedicalNotes"
+        ],
+        "summary": "userMedicalNotesPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "createdBy": "doctorId123",
+                  "createdAt": 1757500000000,
+                  "text": "Patient advised to take follow-up blood test in 2 weeks"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userMedicalNoteId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-OXx9w_8gneGFCX3xGie"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userMedicalNote/.json": {
+      "get": {
+        "tags": [
+          "delegation > userMedicalNotes"
+        ],
+        "summary": "userMedicalDetailsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userMedicalNote/{userMedicalNote}/notes/{noteId}/.json": {
+      "patch": {
+        "tags": [
+          "delegation > userMedicalNotes"
+        ],
+        "summary": "userMedicalNotesNoteIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "text": "Patient presents with mild fever and sore throat for the past 3 days. Supportive care and hydration advised, with follow-up if symptoms persist or worsen"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userMedicalNote",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_CokYt_9gD34viquJP"
+          },
+          {
+            "name": "noteId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_CpL8zrgAOQRWZLF6b"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "delegation > userMedicalNotes"
+        ],
+        "summary": "userMedicalNotesNoteIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userMedicalNote",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_CokYt_9gD34viquJP"
+          },
+          {
+            "name": "noteId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_CpL8zrgAOQRWZLF6b"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "delegation > userMedicalNotes"
+        ],
+        "summary": "userMedicalNotesNoteIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userMedicalNote",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-OZEkRYphrGLsCreJSnn"
+          },
+          {
+            "name": "noteId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userLabResult/{userLabResultId}/labForms/.json": {
+      "get": {
+        "tags": [
+          "delegation > lab > labform"
+        ],
+        "summary": "labformsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "delegation > lab > labform"
+        ],
+        "summary": "labFormPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "formName": "Blood Test",
+                  "date": "2025-09-10",
+                  "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf",
+                  "notes": "High cholesterol levels, follow-up required"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userLabResult/{userLabResultId}/labForms/{labFormId}/.json": {
+      "get": {
+        "tags": [
+          "delegation > lab > labform"
+        ],
+        "summary": "labformIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          },
+          {
+            "name": "labFormId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_C--bji6c72y2-PT0p"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "delegation > lab > labform"
+        ],
+        "summary": "labformIdGet",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "text": "Updated note text"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          },
+          {
+            "name": "labFormId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_C--bji6c72y2-PT0p"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "delegation > lab > labform"
+        ],
+        "summary": "labformIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          },
+          {
+            "name": "labFormId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_C--bji6c72y2-PT0p"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userLabResult.json": {
+      "get": {
+        "tags": [
+          "delegation > lab > labresult"
+        ],
+        "summary": "labresultsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userLabResult/{userLabResultId}/.json": {
+      "get": {
+        "tags": [
+          "delegation > lab > labresult"
+        ],
+        "summary": "labresultIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "delegation > lab > labresult"
+        ],
+        "summary": "labresultIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "labForms": {
+                    "-O_C--bji6c72y2-PT0p": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    "-O_C-0mTdPHrARg6RkXW": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    "-O_C-FU5G4Wjehja2KNm": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    "-O_C-FsBHDNZbuwdcmw4": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    ":labFormId": {
+                      "notes": "Updated notes after doctor review"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "delegation > lab > labresult"
+        ],
+        "summary": "labresultIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userLabResultId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-ONYldx32exeFLSVp7pT"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userLabResult/.json": {
+      "post": {
+        "tags": [
+          "delegation > lab > labresult"
+        ],
+        "summary": "labresultIdPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "labForms": {
+                    "-O_C--bji6c72y2-PT0p": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    "-O_C-0mTdPHrARg6RkXW": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    "-O_C-FU5G4Wjehja2KNm": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    "-O_C-FsBHDNZbuwdcmw4": {
+                      "date": "2025-09-10",
+                      "formName": "Blood Test",
+                      "notes": "High cholesterol levels, follow-up required",
+                      "resultsUrl": "https://storage.example.com/labs/bloodtest123.pdf"
+                    },
+                    ":labFormId": {
+                      "notes": "Updated notes after doctor review"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userImageResult/{recordId}/labForms/.json": {
+      "get": {
+        "tags": [
+          "delegation > lab > userimage_result_labform"
+        ],
+        "summary": "userImageResultlabformsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-NU1NpwqAeLBeXpDXT0t"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "delegation > lab > userimage_result_labform"
+        ],
+        "summary": "userImageResultlabformPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "formName": "CBC Panel",
+                  "requestedBy": "Dr. Sheer Khorma",
+                  "date": "2025-09-10",
+                  "status": "pending"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-NU1NpwqAeLBeXpDXT0t"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tempUserNode/userImageResult/{recordId}/labForms/{labFormId}/.json": {
+      "get": {
+        "tags": [
+          "delegation > lab > userimage_result_labform"
+        ],
+        "summary": "userImageResultlabformIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-NU1NpwqAeLBeXpDXT0t"
+          },
+          {
+            "name": "labFormId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "delegation > lab > userimage_result_labform"
+        ],
+        "summary": "userImageResultlabformslabformIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "status": "completed",
+                  "completedAt": 1757514000000
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-NU1NpwqAeLBeXpDXT0t"
+          },
+          {
+            "name": "labFormId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "delegation"
+        ],
+        "summary": "userImageResultlabformIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-NU1NpwqAeLBeXpDXT0t"
+          },
+          {
+            "name": "labFormId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/labTracking/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > lab_tracking"
+        ],
+        "summary": "labtrackingGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "yourdoctors.online > lab_tracking"
+        ],
+        "summary": "labtrackingPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "activity": "open",
+                  "assessment": "Mental Issue",
+                  "conversationID": "-O2kTWiJzOPmbluby9Dk",
+                  "doctorName": "Marsha Dunkley",
+                  "patientName": "Shayan Shokat",
+                  "phoneNumber": "+14166291566",
+                  "reminderScheduled": true,
+                  "results": [
+                    "https://firebasestorage.googleapis.com/v0/b/.../labResult1.pdf",
+                    "https://firebasestorage.googleapis.com/v0/b/.../labResult2.pdf"
+                  ],
+                  "soapNotes": "https://docs.google.com/feeds/download/documents/export/Export?id=xxx&exportFormat=pdf",
+                  "status": "critical",
+                  "timestamp": 1715866405902,
+                  "type": "Lab",
+                  "events": {},
+                  "userEvents": {}
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/delegateChats/.json": {
+      "post": {
+        "tags": [
+          "delegation > delegatechats"
+        ],
+        "summary": "delegateChatsPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "patientName": "John Doe",
+                  "DOB": "January 01 1990",
+                  "doctorID": "abc123",
+                  "doctorName": "Dr. Example",
+                  "symptoms": "Headache, nausea",
+                  "status": "active",
+                  "timestamp": 1757500000000
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "delegation > delegatechats"
+        ],
+        "summary": "delegateChatsGet",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/delegateChats/{delegateChatId}/.json": {
+      "get": {
+        "tags": [
+          "delegation > delegatechats"
+        ],
+        "summary": "delegateChatIdGet",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "delegateChatId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "delegation > delegatechats"
+        ],
+        "summary": "delegateChatIdDelete",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "delegateChatId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "delegation > delegatechats"
+        ],
+        "summary": "delegateChatIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "status": "active",
+                  "doctorName": "Dr. Example",
+                  "assessment": "Follow-up in 2 weeks",
+                  "plan": "Continue with prescribed medication"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "delegateChatId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/prescriptionTracking/{prescriptionId}/.json": {
+      "delete": {
+        "tags": [
+          "delegation > prescriptionTracking"
+        ],
+        "summary": "prescriptionTrackingIdDelete",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "prescriptionId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "delegation > prescriptionTracking"
+        ],
+        "summary": "prescriptionTrackingIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "status": "delivered",
+                  "deliveredAt": 1757512000000
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "prescriptionId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "delegation > prescriptionTracking"
+        ],
+        "summary": "prescriptionTrackingIdPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "patientID": "fBKi196zVSYvelXHxcwU5nZpZ1z2",
+                  "patientName": "Ali Haider",
+                  "doctorID": "1odhLePfzGMCuYz2ZXGjYAvJy9t1",
+                  "doctorName": "Dr. Sheer Khorma",
+                  "status": "pending",
+                  "prescriptionUrl": "https://docs.google.com/feeds/download/documents/export/Export?id=xxxx&exportFormat=pdf",
+                  "pharmacy": {
+                    "name": "YDO Physio Clinic",
+                    "address": "292 Street 56, Islamabad",
+                    "phone_number": "+9230085819343",
+                    "fax_number": "+9230085819343"
+                  },
+                  "medications": [
+                    {
+                      "name": "Amoxicillin",
+                      "dose": "500mg",
+                      "frequency": "TID",
+                      "duration": "7 days"
+                    }
+                  ],
+                  "createdAt": 1757512000000,
+                  "updatedAt": 1757512000000
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "prescriptionId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "delegation > prescriptionTracking"
+        ],
+        "summary": "prescriptionTrackingIdGet",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "prescriptionId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/prescriptionTracking/.json": {
+      "get": {
+        "tags": [
+          "delegation > prescriptionTracking"
+        ],
+        "summary": "prescriptionTrackingGet",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/doctors/.json": {
+      "post": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "doctorName": "Dr. Example",
+                  "email": "doctor@example.com",
+                  "jobTitle": "Cardiologist",
+                  "phoneNumber": "1234567890",
+                  "signatureImageURL": "https://<storage_url>/signature.png"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorsGet Copy",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/doctors/{doctorId}/email/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorIdEmailGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "doctorId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{doctorId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/doctors/{doctorId}/licenseNo/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorIdLicenseNoGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "doctorId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{doctorId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/doctors/{doctorId}/phoneNumber/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorIdPhoneNumberGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "doctorId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{doctorId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/doctors/{doctorId}/signatureImageURL/.json": {
+      "patch": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorIdsignatureImageURLPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "signatureImageURL": "https://firebasestorage.googleapis.com/v0/b/yourdoctorsonline-staging.appspot.com/o/DoctorsProfileImage%2Fdownload.png?alt=media&token=cf3b29d0-a67e-430b-b317-c0b7002ce098"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "doctorId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{doctorId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "yourdoctors.online > doctor"
+        ],
+        "summary": "doctorIdsignatureImageURLGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "doctorId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{doctorId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "dpt7pk8rlmdaIjQstnrGoEzEwiV2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{userId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "UserhealthInsuranceCardUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "healthInsuranceCardBack": "https://firebasestorage.googleapis.com/v0/b/yourdoctorsonline-staging.appspot.com/o/user_profile%2FqSucJfiMpvduZyo4qCq1xigvxOb2%2FhealthCard%2FhealthInsuranceCardBack?alt=media&token=44a48f1c-d96d-4586-ad02-66631da647a8",
+                  "healthInsuranceCardFront": "https://firebasestorage.googleapis.com/v0/b/yourdoctorsonline-staging.appspot.com/o/user_profile%2FqSucJfiMpvduZyo4qCq1xigvxOb2%2FhealthCard%2FhealthInsuranceCardFront?alt=media&token=71840007-ccb7-4b55-807e-9639ac431651",
+                  "healthInsuranceCardNumber": "7891123"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/warnings/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdWarningsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true,
+            "example": "292523"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/warnings.json": {
+      "post": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdWarningsPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "warningId": "1758113657388",
+                  "level": "SEVERE"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/warnings/{warningId}/.json": {
+      "patch": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdWarningsIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "warningId": "1758113657388",
+                  "level": "SEVERE"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          },
+          {
+            "name": "warningId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_MlGaVdFrvuaAssLlp"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdWarningsIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          },
+          {
+            "name": "warningId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-O_MlGaVdFrvuaAssLlp"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/healthInsuranceCardNumber/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdhealthInsuranceCardNumberGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/referralLetter/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdreferralLetterGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/history_conversations/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdhistory_conversationsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/soapnotespdf/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdsoapnotespdfGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "userIdsoapnotespdfPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "assessment": "Updated doctor assessment",
+                  "findings": "Updated findings",
+                  "plan": "Follow up in 2 weeks",
+                  "symptoms": "Patient reports anxiety and stress"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "usersGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "UsersPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "DOB": "March 13 2009",
+                  "city": "Islamabad",
+                  "complete_address": "Mir Chakar Khan Road, I-8, Islamabad, Zone 1, Islamabad Capital",
+                  "country": "Pakistan",
+                  "name": "pp",
+                  "phone_number": "3456789",
+                  "postalcode": "4400078",
+                  "state": "Islamabad Capital Territory",
+                  "userName": "ayesha ayesha",
+                  "healthInsuranceCardBack": "https://firebasestorage.googleapis.com/v0/b/yourdoctorsonline-staging.appspot.com/o/user_profile%2FqSucJfiMpvduZyo4qCq1xigvxOb2%2FhealthCard%2FhealthInsuranceCardBack?alt=media&token=44a48f1c-d96d-4586-ad02-66631da647a8",
+                  "healthInsuranceCardFront": "https://firebasestorage.googleapis.com/v0/b/yourdoctorsonline-staging.appspot.com/o/user_profile%2FqSucJfiMpvduZyo4qCq1xigvxOb2%2FhealthCard%2FhealthInsuranceCardFront?alt=media&token=71840007-ccb7-4b55-807e-9639ac431651",
+                  "healthInsuranceCardNumber": "7891123",
+                  "address": "dfghjk",
+                  "fax_number": "456789"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/pharmacy/.json": {
+      "put": {
+        "tags": [
+          "yourdoctors.online > user"
+        ],
+        "summary": "UserPharmacyDetailsUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "name": "pp",
+                  "address": "dfghjk",
+                  "fax_number": "456789",
+                  "phone_number": "3456789"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "qSucJfiMpvduZyo4qCq1xigvxOb2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tags/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > tag"
+        ],
+        "summary": "tags",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/openconversations/{conversationId}/tagsList/{tagId}/.json": {
+      "delete": {
+        "tags": [
+          "yourdoctors.online > tag"
+        ],
+        "summary": "tagIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "tagId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/openconversations/{conversationId}/tagsList/.json": {
+      "post": {
+        "tags": [
+          "yourdoctors.online > tag"
+        ],
+        "summary": "conversationIdTagsPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "id": "-M_1znv4kIAa2djbQqTz",
+                  "name": "rating_screen"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-MXy67tf_g1CjdUwlwxL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/archiveConversations.json": {
+      "post": {
+        "tags": [
+          "yourdoctors.online > archive conversation"
+        ],
+        "summary": "archiveconversationsPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "patientID": "fBKi196zVSYvelXHxcwU5nZpZ1z2",
+                  "patientName": "Tissue",
+                  "doctorId": "1odhLePfzGMCuYz2ZXGjYAvJy9t1",
+                  "doctorName": "Sheer Khorma",
+                  "assessment": "string",
+                  "findings": "string",
+                  "plan": "string",
+                  "symptoms": "string",
+                  "labRequisitions": {
+                    "biochemistry": [
+                      "Albumin"
+                    ]
+                  },
+                  "soapNotes": {
+                    "assessment": "string",
+                    "findings": "string",
+                    "plan": "string",
+                    "symptoms": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/archiveConversations/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > archive conversation"
+        ],
+        "summary": "archiveConversationsGet",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "shallow",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/archiveConversations/{archiveConversationsId}/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > archive conversation"
+        ],
+        "summary": "archiveConversationsIdGet",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "shallow",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "archiveConversationsId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-OLy_g3WH8sgXTr-k7MN"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "yourdoctors.online > archive conversation"
+        ],
+        "summary": "archiveConversationsIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "patientID": "fBKi196zVSYvelXHxcwU5nZpZ1z2",
+                  "patientName": "Tissue",
+                  "doctorId": "1odhLePfzGMCuYz2ZXGjYAvJy9t1",
+                  "doctorName": "Sheer Khorma",
+                  "assessment": "string",
+                  "findings": "string",
+                  "plan": "string",
+                  "symptoms": "string",
+                  "labRequisitions": {
+                    "biochemistry": [
+                      "Albumin"
+                    ]
+                  },
+                  "soapNotes": {
+                    "assessment": "string",
+                    "findings": "string",
+                    "plan": "string",
+                    "symptoms": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "shallow",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "archiveConversationsId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > archive conversation"
+        ],
+        "summary": "archiveConversationsIdDelete",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "shallow",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "archiveConversationsId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/conversations/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > conversation"
+        ],
+        "summary": "conversationsGet",
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "shallow",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/conversations/{conversationId}/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > conversation"
+        ],
+        "summary": "conversationIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-MXy67tf_g1CjdUwlwxL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/openconversations/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > conversation"
+        ],
+        "summary": "openConversationsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/conversations/{conversationId}/messages/.json": {
+      "post": {
+        "tags": [
+          "yourdoctors.online > conversation"
+        ],
+        "summary": "conversationIdMessagePost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "type": "text",
+                  "content": "My test chat for canned response is this edit canned and the same as same time",
+                  "doctorImgURL": "https://firebasestorage.googleapis.com/v0/b/yourdoctorsonline-staging.appspot.com/o/DoctorsProfileImage%2Fdoctor-avatar.png?alt=media&token=772dbd39-6ae4-457d-a94f-fe71aa2c8795",
+                  "doctorName": "Pen Test1",
+                  "fromID": "Rg9VukJIcbQJ5PWA2tFEzLQXHA93",
+                  "toID": "qSucJfiMpvduZyo4qCq1xigvxOb2",
+                  "isRead": false,
+                  "timestamp": 1757500861418
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-MXy67tf_g1CjdUwlwxL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/unreadMessages/{messageId}/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > conversation"
+        ],
+        "summary": "unreadMessagesGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/canned_responses/{canned_responseId}/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > cannedResponse"
+        ],
+        "summary": "canned_responseIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "canned_responseId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "{{canned_responseId}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > cannedResponse"
+        ],
+        "summary": "cannedResponseIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "canned_responseId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "yourdoctors.online > cannedResponse"
+        ],
+        "summary": "cannedResponseIdUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "shortcut": "#inactivity",
+                  "text": "Unfortunately, I will have to close this chat due to prolonged inactivity. Our doctors are available 24/7, so you can start a new chat anytime."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "canned_responseId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-MX6KX-PUgWxZhnjIvXK"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/canned_responses/.json": {
+      "post": {
+        "tags": [
+          "yourdoctors.online > cannedResponse"
+        ],
+        "summary": "cannedResponsePost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "shortcut": "#greeting",
+                  "text": "Hello! How can I assist you today?"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "yourdoctors.online > cannedResponse"
+        ],
+        "summary": "cannedResponsesGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/logs/patients/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > logs_patients"
+        ],
+        "summary": "logsPatientsGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "yourdoctors.online > logs_patients"
+        ],
+        "summary": "logsPatientsPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "action": "PATIENT_EDIT",
+                  "byID": "Rg9VukJIcbQJ5PWA2tFEzLQXHA93",
+                  "byName": "Pen Test1",
+                  "category": "patient",
+                  "description": {
+                    "prev": {},
+                    "new": {}
+                  },
+                  "owner": null,
+                  "timestamp": 1758103379281
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/logs/patients/{patientId}/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > logs_patients"
+        ],
+        "summary": "logsPatientsPatientIdGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "patientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "yourdoctors.online > logs_patients"
+        ],
+        "summary": "logsPatientsPatientIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "action": "PATIENT_EDIT",
+                  "byID": "Rg9VukJIcbQJ5PWA2tFEzLQXHA93",
+                  "byName": "Pen Test1",
+                  "category": "patient",
+                  "description": {
+                    "prev": {},
+                    "new": {}
+                  },
+                  "owner": null,
+                  "timestamp": 1758103379281
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "patientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > logs_patients"
+        ],
+        "summary": "logsPatientspatientIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "patientId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "IXjvOtww5kSdjsyeHARSp1RXAvD2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/labTracking/{labTrackingId}/.json": {
+      "patch": {
+        "tags": [
+          "yourdoctors.online > lab_tracking"
+        ],
+        "summary": "labtrackingIdPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "activity": "open",
+                  "assessment": "Mental Issue",
+                  "conversationID": "-O2kTWiJzOPmbluby9Dk",
+                  "doctorName": "Marsha Dunkley",
+                  "patientName": "Shayan Shokat",
+                  "phoneNumber": "+14166291566",
+                  "reminderScheduled": true,
+                  "results": [
+                    "https://firebasestorage.googleapis.com/v0/b/.../labResult1.pdf",
+                    "https://firebasestorage.googleapis.com/v0/b/.../labResult2.pdf"
+                  ],
+                  "soapNotes": "https://docs.google.com/feeds/download/documents/export/Export?id=xxx&exportFormat=pdf",
+                  "status": "critical",
+                  "timestamp": 1715866405902,
+                  "type": "Lab",
+                  "events": {},
+                  "userEvents": {}
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "labTrackingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > lab_tracking"
+        ],
+        "summary": "labtrackingIdDelete",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "labTrackingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/labTracking/{labTrackingId}/status.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > lab_tracking"
+        ],
+        "summary": "labTrackingIdstatusGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "labTrackingId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-Ny0ab7u5dOZyGKLC7oy_labs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "yourdoctors.online > lab_tracking"
+        ],
+        "summary": "labTrackingIdstatusPut",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "status": "normal",
+                  "activity": "closed",
+                  "reminderScheduled": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          },
+          {
+            "name": "labTrackingId",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "example": "-Ny0ab7u5dOZyGKLC7oy_labs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/utils/patientDashboard/userPermissions/country/.json": {
+      "get": {
+        "tags": [
+          "yourdoctors.online > userpermissionsCountry"
+        ],
+        "summary": "userPermissionscountryGet",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "yourdoctors.online > userpermissionsCountry"
+        ],
+        "summary": "userPermissionscountryPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "country": "India",
+                  "canAccessFeatureX": true,
+                  "maxChatsPerDay": 5
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/utils/patientDashboard/userPermissions/country/India/.json": {
+      "patch": {
+        "tags": [
+          "yourdoctors.online > userpermissionsCountry"
+        ],
+        "summary": "userPermissionscountrymaxchatsPerDayPatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "maxChatsPerDay": 10
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "yourdoctors.online > userpermissionsCountry"
+        ],
+        "summary": "userPermissionscountrymaxchatsPerDayPatch Copy",
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "auth",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{ID_TOKEN_JWT}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/v1/accounts:signInWithPassword": {
+      "post": {
+        "tags": [
+          "yourdoctors.online"
+        ],
+        "summary": "Login Your Patient1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "returnSecureToken": true,
+                  "email": "amendrick@boranora.com",
+                  "password": "Password123!"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "noauthAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*/*"
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "en-US,en;q=0.9"
+          },
+          {
+            "name": "cache-control",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "no-cache"
+          },
+          {
+            "name": "content-type",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          },
+          {
+            "name": "origin",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "https://stg-doctors.yourdoctors.online"
+          },
+          {
+            "name": "pragma",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "no-cache"
+          },
+          {
+            "name": "priority",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "u=1, i"
+          },
+          {
+            "name": "sec-ch-ua",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", \"Chromium\";v=\"139\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "\"Windows\""
+          },
+          {
+            "name": "sec-fetch-dest",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "empty"
+          },
+          {
+            "name": "sec-fetch-mode",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "cors"
+          },
+          {
+            "name": "sec-fetch-site",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "cross-site"
+          },
+          {
+            "name": "user-agent",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "x-browser-channel",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "stable"
+          },
+          {
+            "name": "x-browser-copyright",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Copyright 2025 Google LLC. All rights reserved."
+          },
+          {
+            "name": "x-browser-validation",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "XPdmRdCCj2OkELQ2uovjJFk6aKA="
+          },
+          {
+            "name": "x-browser-year",
+            "in": "header",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "2025"
+          },
+          {
+            "name": "x-client-data",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "CI+2yQEIpbbJAQipncoBCISJywEIlqHLAQjKo8sBCIWgzQEI/oXPARiD+M4B"
+          },
+          {
+            "name": "x-client-version",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Chrome/JsCore/9.16.0/FirebaseCore-web"
+          },
+          {
+            "name": "x-firebase-client",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "eyJ2ZXJzaW9uIjoyLCJoZWFydGJlYXRzIjpbXX0"
+          },
+          {
+            "name": "x-firebase-gmpid",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1:280300232842:web:dc79cc3bb70cd55f"
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "AIzaSyAJ2ffJun46HUinDNiNfMa5RxTJCwZHHiY"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
